@@ -114,7 +114,8 @@ func (rsmi *ROCmSMI) Start(telegraf.Accumulator) error {
 	if _, err := os.Stat(rsmi.BinPath); os.IsNotExist(err) {
 		binPath, err := exec.LookPath("rocm-smi")
 		if err != nil {
-			return &internal.StartupError{Err: err}
+			rsmi.Log.Errorf("Failed to find rocm-smi binary %s: %s", binPath, err)
+			return nil
 		}
 		rsmi.BinPath = binPath
 	}
